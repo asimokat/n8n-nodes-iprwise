@@ -1,0 +1,51 @@
+{
+  "name": "n8n-nodes-iprwise",
+  "version": "1.0.0",
+  "description": "Official IPRwise n8n node: 191-country IP facts & treaties, 12-office statutory deadlines, trademark & WIPO Madrid CHF fees, Nice 2027 audit, WIPO Madrid refusals, USPTO/EPO & 25,000+ IP attorneys.",
+  "keywords": [
+    "n8n-community-node-package",
+    "iprwise",
+    "trademark",
+    "patent",
+    "wipo",
+    "madrid-protocol",
+    "uspto",
+    "epo",
+    "intellectual-property",
+    "mcp"
+  ],
+  "license": "MIT",
+  "homepage": "https://www.iprwise.com/ai",
+  "author": {
+    "name": "IPRwise Teknoloji A.S.",
+    "email": "info@iprwise.com"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/asimokat/n8n-nodes-iprwise.git"
+  },
+  "main": "index.js",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "prepublishOnly": "npm run build"
+  },
+  "files": [
+    "dist"
+  ],
+  "n8n": {
+    "n8nNodesApiVersion": 1,
+    "credentials": [
+      "dist/credentials/IprwiseApi.credentials.js"
+    ],
+    "nodes": [
+      "dist/nodes/Iprwise/Iprwise.node.js"
+    ]
+  },
+  "peerDependencies": {
+    "n8n-workflow": "*"
+  },
+  "devDependencies": {
+    "n8n-workflow": "^1.80.0",
+    "typescript": "^5.7.2"
+  }
+}
