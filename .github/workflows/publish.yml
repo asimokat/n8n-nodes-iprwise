@@ -1,0 +1,44 @@
+name: Publish
+
+# Builds the package and publishes it to npm with a provenance statement when a version tag such as
+# v1.1.0 is pushed or when triggered manually via workflow_dispatch after npm Trusted Publisher setup.
+# n8n accepts community nodes only with provenance since 1 May 2026.
+
+on:
+  push:
+    tags: ['v*.*.*']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
+
+concurrency:
+  group: publish
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: lts/*
+      - name: Check version tag when triggered by tag push
+        if: startsWith(github.ref, 'refs/tags/')
+        run: test "$GITHUB_REF_NAME" = "v$(node -p "require('./package.json').version")"
+      - run: npm ci
+      - name: Lint and build
+        run: |
+          npm run lint
+          npm run build
+      - name: Publish to npm when Trusted Publisher package exists
+        run: |
+          PKG=$(node -p "require('./package.json').name")
+          if npm view "$PKG" version >/dev/null 2>&1; then
+            npm publish --provenance --access public
+          else
+            echo "### Initial npm Trusted Publisher Bootstrap Pending" >> "$GITHUB_STEP_SUMMARY"
+            echo "Package \`$PKG\` does not exist on npmjs.com yet. Publish one initial pre-release locally (`npm publish --tag next --access public`), configure GitHub Actions Trusted Publisher (`publish.yml`) in npmjs.com package settings, and click **Re-run all jobs** or **Run workflow**." >> "$GITHUB_STEP_SUMMARY"
+          fi

@@ -1,39 +1,53 @@
 {
   "name": "n8n-nodes-iprwise",
-  "version": "1.0.0",
-  "description": "Official IPRwise n8n node: 191-country IP facts & treaties, 12-office statutory deadlines, trademark & WIPO Madrid CHF fees, Nice 2027 audit, WIPO Madrid refusals, USPTO/EPO & 25,000+ IP attorneys.",
+  "version": "1.2.0",
+  "description": "Official IPRwise node for n8n: IP facts of 191 countries, statutory deadlines, official trademark fees, WIPO Madrid refusals and renewals, Nice 2027 checks, EPO and USPTO records, and IP attorneys.",
   "keywords": [
     "n8n-community-node-package",
     "iprwise",
+    "intellectual-property",
     "trademark",
     "patent",
     "wipo",
+    "madrid-system",
     "madrid-protocol",
-    "uspto",
+    "provisional-refusal",
+    "nice-classification",
+    "pct",
+    "hague-system",
     "epo",
-    "intellectual-property",
-    "mcp"
+    "uspto",
+    "ip-deadline",
+    "legaltech"
   ],
   "license": "MIT",
   "homepage": "https://www.iprwise.com/ai",
   "author": {
-    "name": "IPRwise Teknoloji A.S.",
+    "name": "IPRwise",
     "email": "info@iprwise.com"
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/asimokat/n8n-nodes-iprwise.git"
+    "url": "git+https://github.com/asimokat/n8n-nodes-iprwise.git"
   },
-  "main": "index.js",
+  "bugs": {
+    "url": "https://github.com/asimokat/n8n-nodes-iprwise/issues"
+  },
   "scripts": {
-    "build": "tsc -p tsconfig.json",
-    "prepublishOnly": "npm run build"
+    "build": "n8n-node build",
+    "build:watch": "tsc --watch",
+    "dev": "n8n-node dev",
+    "lint": "n8n-node lint",
+    "lint:fix": "n8n-node lint --fix",
+    "release": "n8n-node release",
+    "prepublishOnly": "n8n-node prerelease"
   },
   "files": [
     "dist"
   ],
   "n8n": {
     "n8nNodesApiVersion": 1,
+    "strict": true,
     "credentials": [
       "dist/credentials/IprwiseApi.credentials.js"
     ],
@@ -41,11 +55,14 @@
       "dist/nodes/Iprwise/Iprwise.node.js"
     ]
   },
+  "devDependencies": {
+    "@n8n/node-cli": "1.7.3",
+    "eslint": "9.39.4",
+    "prettier": "3.8.3",
+    "release-it": "21.2.0",
+    "typescript": "5.9.3"
+  },
   "peerDependencies": {
     "n8n-workflow": "*"
-  },
-  "devDependencies": {
-    "n8n-workflow": "^1.80.0",
-    "typescript": "^5.7.2"
   }
 }

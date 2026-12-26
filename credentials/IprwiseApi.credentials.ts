@@ -1,44 +1,49 @@
 import type {
-  IAuthenticateGeneric,
-  ICredentialTestRequest,
-  ICredentialType,
-  INodeProperties,
+	IAuthenticateGeneric,
+	Icon,
+	ICredentialTestRequest,
+	ICredentialType,
+	INodeProperties,
 } from 'n8n-workflow';
 
 export class IprwiseApi implements ICredentialType {
-  name = 'iprwiseApi';
-  displayName = 'IPRwise API';
-  documentationUrl = 'https://www.iprwise.com/ai';
-  properties: INodeProperties[] = [
-    {
-      displayName: 'Personal MCP API Key (iprw_key_...)',
-      name: 'apiKey',
-      type: 'string',
-      typeOptions: { password: true },
-      default: '',
-      placeholder: 'iprw_key_...',
-      description:
-        'Generate a free Personal MCP API Key at https://www.iprwise.com/ai (required for the 32-tool MCP REST bridge; instant lookup operations work even without a key).',
-    },
-  ];
+	name = 'iprwiseApi';
 
-  authenticate: IAuthenticateGeneric = {
-    type: 'generic',
-    properties: {
-      headers: {
-        Authorization: '=Bearer {{$credentials.apiKey}}',
-      },
-    },
-  };
+	displayName = 'IPRwise API';
 
-  test: ICredentialTestRequest = {
-    request: {
-      baseURL: 'https://www.iprwise.com',
-      url: '/api/ext/lookup/country',
-      method: 'GET',
-      qs: {
-        q: 'US',
-      },
-    },
-  };
+	icon: Icon = 'file:../nodes/Iprwise/iprwise.svg';
+
+	documentationUrl = 'https://github.com/asimokat/n8n-nodes-iprwise#credentials';
+
+	properties: INodeProperties[] = [
+		{
+			displayName: 'API Key',
+			name: 'apiKey',
+			type: 'string',
+			typeOptions: { password: true },
+			required: true,
+			default: '',
+			placeholder: 'iprw_key_...',
+			description:
+				'Personal key that starts with iprw_key_. Create one for free at <a href="https://www.iprwise.com/ai">iprwise.com/ai</a>.',
+		},
+	];
+
+	authenticate: IAuthenticateGeneric = {
+		type: 'generic',
+		properties: {
+			headers: {
+				Authorization: '=Bearer {{$credentials.apiKey}}',
+			},
+		},
+	};
+
+	// The tool list needs a valid key. The country lookup would accept any key.
+	test: ICredentialTestRequest = {
+		request: {
+			baseURL: 'https://www.iprwise.com',
+			url: '/api/mcp/tools',
+			method: 'GET',
+		},
+	};
 }

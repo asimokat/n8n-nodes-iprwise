@@ -1,0 +1,42 @@
+{
+	"node": "n8n-nodes-iprwise.iprwise",
+	"nodeVersion": "1.0",
+	"codexVersion": "1.0",
+	"categories": ["Data & Storage", "Productivity"],
+	"alias": [
+		"intellectual property",
+		"IP",
+		"trademark",
+		"patent",
+		"WIPO",
+		"Madrid",
+		"Madrid Protocol",
+		"provisional refusal",
+		"Nice classification",
+		"Hague",
+		"PCT",
+		"EPO",
+		"EUIPO",
+		"USPTO",
+		"TSDR",
+		"deadline",
+		"docketing",
+		"legal",
+		"attorney",
+		"renewal",
+		"LEDES",
+		"IDS"
+	],
+	"resources": {
+		"credentialDocumentation": [
+			{
+				"url": "https://github.com/asimokat/n8n-nodes-iprwise#credentials"
+			}
+		],
+		"primaryDocumentation": [
+			{
+				"url": "https://github.com/asimokat/n8n-nodes-iprwise#operations"
+			}
+		]
+	}
+}
