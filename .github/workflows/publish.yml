@@ -40,5 +40,5 @@ jobs:
             npm publish --provenance --access public
           else
             echo "### Initial npm Trusted Publisher Bootstrap Pending" >> "$GITHUB_STEP_SUMMARY"
-            echo "Package \`$PKG\` does not exist on npmjs.com yet. Publish one initial pre-release locally (`npm publish --tag next --access public`), configure GitHub Actions Trusted Publisher (`publish.yml`) in npmjs.com package settings, and click **Re-run all jobs** or **Run workflow**." >> "$GITHUB_STEP_SUMMARY"
+            echo "Package $PKG does not exist on npmjs.com yet. Publish one initial pre-release locally ('npm publish --tag next --access public'), configure GitHub Actions Trusted Publisher ('publish.yml') in npmjs.com package settings, and click **Re-run all jobs** or **Run workflow**." >> "$GITHUB_STEP_SUMMARY"
           fi
